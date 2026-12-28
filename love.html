@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PRACHI SHARMA - Damaged Tubelight</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Arial Black', 'Impact', 'Segoe UI', sans-serif;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      max-width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Top glowing cyan bar synced with the faulty tubelight */
+    .top-bar {
+      width: 100%;
+      height: 4px;
+      background-color: #162e36;
+      z-index: 10;
+      flex-shrink: 0;
+      animation: barFault 4.2s linear infinite;
+    }
+
+    /* Viewport clipping the scrolling rows */
+    .marquee-container {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      overflow: hidden;
+      background-color: #000000;
+      touch-action: none;
+    }
+
+    /* Scrolling track holding dynamically generated rows */
+    .marquee-track {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      will-change: transform;
+      animation: scrollUp 12s linear infinite;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 3.2vw, 30px);
+      padding: clamp(12px, 2.4vw, 20px) clamp(10px, 3vw, 20px);
+      width: 100%;
+      white-space: nowrap;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .name {
+      font-size: clamp(1.15rem, 5.6vw, 5rem);
+      font-weight: 900;
+      letter-spacing: clamp(0.03em, 0.8vw, 0.08em);
+      text-transform: uppercase;
+      color: #0e3742;
+      line-height: 1.05;
+      min-width: 0;
+      will-change: color, text-shadow;
+      animation: tubelightFault 4.2s linear infinite;
+    }
+
+    .heart {
+      font-size: clamp(1.15rem, 5.2vw, 4.2rem);
+      display: inline-block;
+      flex-shrink: 0;
+      color: #ff0040;
+      line-height: 1;
+      transform-origin: center;
+      will-change: transform, opacity, text-shadow;
+    }
+
+    /* Left and right hearts alternate smoothly */
+    .heart.left {
+      animation: heartPulse 3s ease-in-out infinite;
+    }
+
+    .heart.right {
+      animation: heartPulse 3s ease-in-out infinite 1.5s;
+    }
+
+    /* Smooth upward infinite scroll */
+    @keyframes scrollUp {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(0, -50%, 0);
+      }
+    }
+
+    /* Damaged / failing starter tubelight blink pattern */
+    @keyframes tubelightFault {
+      0%, 17% {
+        color: #0e3742;
+        text-shadow: none;
+      }
+      18% {
+        color: #c8f7ff;
+        text-shadow: 0 0 10px #03bcf4, 0 0 24px #00e5ff;
+      }
+      19.5% {
+        color: #0e3742;
+        text-shadow: none;
+      }
+      21%, 23% {
+        color: #ffffff;
+        text-shadow: 0 0 9px #03bcf4, 0 0 30px #00e5ff, 0 0 58px #00b8d4;
+      }
+      24.5%, 27% {
+        color: #0e3742;
+        text-shadow: none;
+      }
+      28%, 49% {
+        color: #ffffff;
+        text-shadow:
+          0 0 7px #03bcf4,
+          0 0 18px #03bcf4,
+          0 0 36px #00e5ff,
+          0 0 68px #00e5ff,
+          0 0 105px #00b8d4;
+      }
+      50.5% {
+        color: #164957;
+        text-shadow: 0 0 6px #03bcf4;
+      }
+      52%, 57% {
+        color: #ffffff;
+        text-shadow:
+          0 0 7px #03bcf4,
+          0 0 20px #00e5ff,
+          0 0 54px #00b8d4;
+      }
+      58.5%, 60% {
+        color: #0e3742;
+        text-shadow: none;
+      }
+      61% {
+        color: #8eeeff;
+        text-shadow: 0 0 12px #03bcf4, 0 0 28px #00e5ff;
+      }
+      62.5%, 100% {
+        color: #0e3742;
+        text-shadow: none;
+      }
+    }
+
+    /* Top bar synced to the same misfires and cutouts */
+    @keyframes barFault {
+      0%, 17% {
+        background-color: #162e36;
+        box-shadow: none;
+      }
+      18% {
+        background-color: #66eaff;
+        box-shadow: 0 0 10px #03bcf4;
+      }
+      19.5% {
+        background-color: #162e36;
+        box-shadow: none;
+      }
+      21%, 23% {
+        background-color: #9bf6ff;
+        box-shadow: 0 0 14px #03bcf4, 0 2px 26px #00e5ff;
+      }
+      24.5%, 27% {
+        background-color: #162e36;
+        box-shadow: none;
+      }
+      28%, 49% {
+        background-color: #88f3ff;
+        box-shadow: 0 0 10px #03bcf4, 0 0 24px #03bcf4, 0 2px 36px #00e5ff;
+      }
+      50.5% {
+        background-color: #1e4b59;
+        box-shadow: none;
+      }
+      52%, 57% {
+        background-color: #88f3ff;
+        box-shadow: 0 0 10px #03bcf4, 0 2px 28px #00e5ff;
+      }
+      58.5%, 60% {
+        background-color: #162e36;
+        box-shadow: none;
+      }
+      61% {
+        background-color: #66eaff;
+        box-shadow: 0 0 12px #03bcf4;
+      }
+      62.5%, 100% {
+        background-color: #162e36;
+        box-shadow: none;
+      }
+    }
+
+    /* Bigger, brighter glowing red heart pulse */
+    @keyframes heartPulse {
+      0%, 100% {
+        transform: scale(0.7);
+        opacity: 0.45;
+        text-shadow: 0 0 6px #b71c1c;
+      }
+      50% {
+        transform: scale(1.28);
+        opacity: 1;
+        text-shadow:
+          0 0 10px #ff0040,
+          0 0 22px #ff0040,
+          0 0 40px #ff1744,
+          0 0 62px #d50000;
+      }
+    }
+
+    /* Tablet & mobile portrait tuning */
+    @media (max-width: 768px) {
+      .top-bar {
+        height: 3px;
+      }
+
+      .row {
+        gap: 10px;
+        padding: 14px 8px;
+      }
+
+      .marquee-track {
+        animation-duration: 10s;
+      }
+    }
+
+    /* Small phones (320px - 480px) */
+    @media (max-width: 480px) {
+      .row {
+        gap: 7px;
+        padding: 12px 6px;
+      }
+
+      .name {
+        font-size: clamp(1.05rem, 5.2vw, 1.55rem);
+        letter-spacing: 0.04em;
+      }
+
+      .heart {
+        font-size: clamp(1.1rem, 4.8vw, 1.5rem);
+      }
+
+      @keyframes tubelightFault {
+        0%, 17% {
+          color: #0e3742;
+          text-shadow: none;
+        }
+        18% {
+          color: #c8f7ff;
+          text-shadow: 0 0 7px #03bcf4, 0 0 16px #00e5ff;
+        }
+        19.5% {
+          color: #0e3742;
+          text-shadow: none;
+        }
+        21%, 23% {
+          color: #ffffff;
+          text-shadow: 0 0 6px #03bcf4, 0 0 20px #00e5ff, 0 0 36px #00b8d4;
+        }
+        24.5%, 27% {
+          color: #0e3742;
+          text-shadow: none;
+        }
+        28%, 49% {
+          color: #ffffff;
+          text-shadow:
+            0 0 6px #03bcf4,
+            0 0 14px #03bcf4,
+            0 0 26px #00e5ff,
+            0 0 46px #00b8d4;
+        }
+        50.5% {
+          color: #164957;
+          text-shadow: 0 0 5px #03bcf4;
+        }
+        52%, 57% {
+          color: #ffffff;
+          text-shadow: 0 0 6px #03bcf4, 0 0 18px #00e5ff, 0 0 34px #00b8d4;
+        }
+        58.5%, 60% {
+          color: #0e3742;
+          text-shadow: none;
+        }
+        61% {
+          color: #8eeeff;
+          text-shadow: 0 0 8px #03bcf4, 0 0 18px #00e5ff;
+        }
+        62.5%, 100% {
+          color: #0e3742;
+          text-shadow: none;
+        }
+      }
+    }
+
+    /* Landscape phones */
+    @media (max-height: 480px) and (orientation: landscape) {
+      .row {
+        padding: 8px 12px;
+      }
+
+      .name {
+        font-size: clamp(1.3rem, 6vh, 2.4rem);
+      }
+
+      .heart {
+        font-size: clamp(1.2rem, 5.5vh, 2.2rem);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar"></div>
+
+  <div class="marquee-container" id="marqueeContainer">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <script>
+    const DISPLAY_NAME = 'love my janu prachi.';
+    const HEART_SYMBOL = '❤';
+
+    const container = document.getElementById('marqueeContainer');
+    const track = document.getElementById('marqueeTrack');
+
+    function createRow() {
+      const row = document.createElement('div');
+      row.className = 'row';
+
+      const leftHeart = document.createElement('span');
+      leftHeart.className = 'heart left';
+      leftHeart.textContent = HEART_SYMBOL;
+
+      const name = document.createElement('span');
+      name.className = 'name';
+      name.textContent = DISPLAY_NAME;
+
+      const rightHeart = document.createElement('span');
+      rightHeart.className = 'heart right';
+      rightHeart.textContent = HEART_SYMBOL;
+
+      row.append(leftHeart, name, rightHeart);
+      return row;
+    }
+
+    function populateRows() {
+      track.innerHTML = '';
+
+      // Measure a single row height accurately for the current screen size
+      const sampleRow = createRow();
+      track.appendChild(sampleRow);
+      const rowHeight = Math.max(sampleRow.getBoundingClientRect().height, 1);
+
+      // Fill at least 1.5x viewport height for the first set (minimum 6 rows),
+      // then duplicate it so the -50% translateY loop is completely seamless
+      const containerHeight = container.getBoundingClientRect().height || window.innerHeight;
+      const rowsPerSet = Math.max(6, Math.ceil((containerHeight * 1.5) / rowHeight));
+
+      const fragment = document.createDocumentFragment();
+      // We already added 1 sampleRow, so add rowsPerSet - 1 more for set 1 + rowsPerSet for set 2
+      for (let i = 1; i < rowsPerSet * 2; i++) {
+        fragment.appendChild(createRow());
+      }
+      track.appendChild(fragment);
+    }
+
+    populateRows();
+
+    // Debounced rebuild on resize or mobile orientation change
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(populateRows, 150);
+    });
+  </script>
+</body>
+</html>
